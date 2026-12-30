@@ -30,4 +30,10 @@ vim.api.nvim_set_hl(0, '@comment', comment)
 
 vim.api.nvim_set_hl(0, 'Normal', { fg = palette.base05, bg = 'NONE' })
 
+for _, group in ipairs { 'LineNr', 'LineNrAbove', 'LineNrBelow', 'CursorLineNr', 'SignColumn', 'FoldColumn' } do
+  vim.cmd(('highlight %s guibg=NONE ctermbg=NONE'):format(group))
+end
+
+vim.api.nvim_set_hl(0, 'NeoTreeWinSeparator', { fg = palette.base00, bg = 'NONE', ctermfg = 0 })
+
 vim.g.colours_name = 'static_noir'
