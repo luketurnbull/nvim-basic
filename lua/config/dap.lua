@@ -6,7 +6,6 @@ vim.pack.add {
   gh 'nvim-neotest/nvim-nio',
   gh 'mason-org/mason.nvim',
   gh 'jay-babu/mason-nvim-dap.nvim',
-  gh 'leoluz/nvim-dap-go',
 }
 
 vim.keymap.set('n', '<F5>', function() require('dap').continue() end, { desc = 'Debug: Start/Continue' })
@@ -23,7 +22,7 @@ local dapui = require 'dapui'
 require('mason-nvim-dap').setup {
   automatic_installation = true,
   handlers = {},
-  ensure_installed = { 'delve' },
+  ensure_installed = {},
 }
 
 ---@diagnostic disable-next-line: missing-fields
@@ -48,10 +47,3 @@ dapui.setup {
 dap.listeners.after.event_initialized['dapui_config'] = dapui.open
 dap.listeners.before.event_terminated['dapui_config'] = dapui.close
 dap.listeners.before.event_exited['dapui_config'] = dapui.close
-
-require('dap-go').setup {
-  delve = {
-    -- Windows requires Delve to run attached.
-    detached = vim.fn.has 'win32' == 0,
-  },
-}

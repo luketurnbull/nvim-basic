@@ -77,13 +77,13 @@ See [Neovim's LSP documentation](https://neovim.io/doc/user/lsp.html) for server
 2. Add it to `ensure_installed` in `lua/config/dap.lua`. For example:
 
    ```lua
-   ensure_installed = { 'delve', 'python' },
+   ensure_installed = { 'python' },
    ```
 
    Adapter names are not always Mason package names; for example, `python` maps to `debugpy`.
 
 3. Restart Neovim to install missing adapters. The empty `handlers` table enables mason-nvim-dap's default setup for supported adapters.
-4. For a custom adapter or launch configuration, add a handler in `dap.lua` or configure `nvim-dap` directly. Language-specific plugins may also be useful; Go uses `nvim-dap-go` at the end of `dap.lua`.
+4. For a custom adapter or launch configuration, add a handler in `dap.lua` or configure `nvim-dap` directly. Language-specific plugins may also be useful.
 
 See the [mason-nvim-dap configuration guide](https://github.com/jay-babu/mason-nvim-dap.nvim#configuration) and `:help dap.txt` for advanced setup.
 

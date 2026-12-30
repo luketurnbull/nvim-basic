@@ -14,6 +14,6 @@ require('blink.cmp').setup {
     default = { 'lsp', 'path', 'snippets' },
   },
   snippets = { preset = 'luasnip' },
-  fuzzy = { implementation = 'lua' },
+  fuzzy = { implementation = 'prefer_rust_with_warning' },
   signature = { enabled = true },
 }

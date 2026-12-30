@@ -75,6 +75,8 @@ require('mason-lspconfig').setup { automatic_enable = false }
 local servers = require 'config.lsp.servers'
 local ensure_installed = vim.tbl_keys(servers)
 vim.list_extend(ensure_installed, {
+  'goimports',
+  'golangci-lint',
   'markdownlint',
 })
 require('mason-tool-installer').setup { ensure_installed = ensure_installed }

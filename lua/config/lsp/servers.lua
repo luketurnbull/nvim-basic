@@ -1,5 +1,6 @@
 ---@type table<string, vim.lsp.Config>
 return {
+  gopls = {},
   stylua = {},
 
   lua_ls = {
