@@ -301,6 +301,9 @@ do
   -- - sr)'  - [S]urround [R]eplace [)] [']
   require('mini.surround').setup()
 
+  -- Move Visual selections with Shift + hjkl.
+  require('custom.keymaps.visual_move').setup()
+
   -- Simple and easy statusline.
   --  You could remove this setup call if you don't like it,
   --  and try some other statusline plugin
@@ -727,4 +730,3 @@ do
     end,
   })
 end
-
