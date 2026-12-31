@@ -22,7 +22,9 @@ local dapui = require 'dapui'
 require('mason-nvim-dap').setup {
   automatic_installation = true,
   handlers = {},
-  ensure_installed = {},
+  ensure_installed = {
+    'codelldb',
+  },
 }
 
 ---@diagnostic disable-next-line: missing-fields
@@ -43,6 +45,21 @@ dapui.setup {
     },
   },
 }
+
+vim.api.nvim_create_autocmd('BufWinEnter', {
+  group = vim.api.nvim_create_augroup('nvim-basic-dap-ui-highlights', { clear = true }),
+  callback = function(event)
+    local filetype = vim.bo[event.buf].filetype
+    if not filetype:match '^dapui_' and filetype ~= 'dap-repl' then return end
+
+    local win = vim.fn.bufwinid(event.buf)
+    if win == -1 then return end
+
+    local mapping = 'WinSeparator:DapUIWinSeparator'
+    local winhighlight = vim.wo[win].winhighlight
+    if not winhighlight:find(mapping, 1, true) then vim.wo[win].winhighlight = winhighlight == '' and mapping or winhighlight .. ',' .. mapping end
+  end,
+})
 
 dap.listeners.after.event_initialized['dapui_config'] = dapui.open
 dap.listeners.before.event_terminated['dapui_config'] = dapui.close

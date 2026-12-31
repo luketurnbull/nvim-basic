@@ -78,6 +78,7 @@ vim.list_extend(ensure_installed, {
   'goimports',
   'golangci-lint',
   'markdownlint',
+  'rust-analyzer',
 })
 require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 

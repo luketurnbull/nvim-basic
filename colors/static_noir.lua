@@ -35,5 +35,6 @@ for _, group in ipairs { 'LineNr', 'LineNrAbove', 'LineNrBelow', 'CursorLineNr',
 end
 
 vim.api.nvim_set_hl(0, 'NeoTreeWinSeparator', { fg = palette.base00, bg = 'NONE', ctermfg = 0 })
+vim.api.nvim_set_hl(0, 'DapUIWinSeparator', { fg = palette.base00, bg = 'NONE', ctermfg = 0 })
 
 vim.g.colours_name = 'static_noir'

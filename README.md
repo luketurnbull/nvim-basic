@@ -35,6 +35,7 @@ lua/config/
 ├── treesitter.lua             -- Parsers, highlighting, and indentation
 ├── linting.lua                -- nvim-lint
 ├── dap.lua                    -- Debugging, adapters, and DAP mappings
+├── rust.lua                   -- Rust LSP and Cargo-aware debugging
 └── health.lua                 -- :checkhealth config
 ```
 
@@ -87,6 +88,15 @@ See [Neovim's LSP documentation](https://neovim.io/doc/user/lsp.html) for server
 
 See the [mason-nvim-dap configuration guide](https://github.com/jay-babu/mason-nvim-dap.nvim#configuration) and `:help dap.txt` for advanced setup.
 
+### Rust / Cargo debugging
+
+Rust uses [rustaceanvim](https://github.com/mrcjkb/rustaceanvim), which owns the `rust-analyzer` client instead of the generic server setup in `lsp/servers.lua`. Mason continues to install both `rust-analyzer` and `codelldb`.
+
+After `rust-analyzer` has initialised in a Cargo project:
+
+- Run `:RustLsp debuggables` to select, build, and debug a Cargo target without entering its executable path.
+- Press `<F5>` to choose from the automatically loaded Cargo debug configurations and the original manual LLDB launch configurations.
+
 ### Other language tooling
 
 - **Treesitter:** available parsers install automatically on `FileType`. The baseline parser list is in `treesitter.lua`.
@@ -103,6 +113,7 @@ See the [mason-nvim-dap configuration guide](https://github.com/jay-babu/mason-n
 | Diagnostics | `lua/config/diagnostics.lua` |
 | Language servers | `lua/config/lsp/servers.lua` |
 | Debuggers | `lua/config/dap.lua` |
+| Rust LSP and Cargo debugging | `lua/config/rust.lua` |
 | Formatters | `lua/config/formatting.lua` |
 | Colours and statusline | `lua/config/ui.lua` |
 
