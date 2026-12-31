@@ -3,6 +3,7 @@ local gh = require('config.pack').gh
 vim.pack.add {
   gh 'NMAC427/guess-indent.nvim',
   gh 'windwp/nvim-autopairs',
+  gh 'mg979/vim-visual-multi',
 }
 require('guess-indent').setup {}
 require('nvim-autopairs').setup {}
